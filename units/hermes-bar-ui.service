@@ -1,0 +1,12 @@
+[Unit]
+Description=Hermes Bar: the on-screen bar
+PartOf=graphical-session.target
+After=graphical-session.target hermes-bar.service
+
+[Service]
+ExecStart=/usr/bin/quickshell -p %h/.local/share/hermes-bar/ui/shell.qml
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

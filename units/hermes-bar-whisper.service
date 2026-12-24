@@ -1,0 +1,10 @@
+[Unit]
+Description=Local speech recognition for Hermes Bar (whisper.cpp, port 8910)
+
+[Service]
+ExecStart=%h/.local/share/hermes-bar-whisper/whisper-server -m %h/.local/share/hermes-bar-whisper/model.bin --host 127.0.0.1 --port 8910 -l en -bs 1 -bo 1 -nt
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

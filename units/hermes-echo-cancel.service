@@ -1,0 +1,12 @@
+[Unit]
+Description=Echo-cancelled microphone for Hermes Bar
+After=pipewire.service wireplumber.service
+BindsTo=pipewire.service
+
+[Service]
+ExecStart=/usr/bin/pipewire -c %h/.config/pipewire/hermes-echo-cancel.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=pipewire.service

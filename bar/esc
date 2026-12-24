@@ -1,0 +1,12 @@
+#!/usr/bin/python3 -IS
+import os, socket
+try:
+    s = socket.socket(socket.AF_UNIX)
+    s.settimeout(1)
+    s.connect(os.environ["XDG_RUNTIME_DIR"] + "/hermes-bar.sock")
+    s.sendall(b'{"t": "esc"}\n')
+    s.shutdown(socket.SHUT_WR)
+    while s.recv(4096):
+        pass
+except OSError:
+    pass

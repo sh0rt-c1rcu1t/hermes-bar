@@ -1,0 +1,11 @@
+[Unit]
+Description=Hermes Bar: voice and text control of the desktop
+After=graphical-session.target hermes-echo-cancel.service
+
+[Service]
+ExecStart=%h/.local/share/hermes-bar/run
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Use the Python that Hermes itself runs on, whichever version an update selected.
+py=$("${HERMES_HOME:-$HOME/.hermes}/hermes-agent/.hermes/bin/hermes" --print-runtime-command | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin)[0])') || exit 1
+export HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+exec "$py" "$HOME/.local/share/hermes-bar/daemon.py"

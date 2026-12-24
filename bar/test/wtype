@@ -1,0 +1,34 @@
+#!/usr/bin/python3 -IS
+# Test helper: send typed text and key presses through the steady keyboard; anything else to the real wtype.
+import os, socket, sys
+
+
+def steady(request):
+    try:
+        s = socket.socket(socket.AF_UNIX)
+        s.settimeout(30)
+        s.connect(os.path.join(os.environ["XDG_RUNTIME_DIR"], "hermes-bar-keyboard.sock"))
+        s.sendall(request)
+        s.shutdown(socket.SHUT_WR)
+        return s.recv(2) == b"ok"
+    except OSError:
+        return False
+
+
+args = sys.argv[1:]
+if args == ["-"]:
+    data = sys.stdin.buffer.read()
+    if steady(b"T" + data):
+        sys.exit(0)
+    r, w = os.pipe()
+    os.write(w, data[:60000])
+    os.close(w)
+    os.dup2(r, 0)
+    args = ["-s", "150", "-d", "6", "-"]
+elif "-k" in args and len(args) % 2 == 0:  # -M mod ... -k key -m mod ...
+    pairs = list(zip(args[::2], args[1::2]))
+    mods, keys, ups = ([v for f, v in pairs if f == flag] for flag in ("-M", "-k", "-m"))
+    if len(keys) == 1 and sorted(mods) == sorted(ups) and len(mods) + 1 + len(ups) == len(pairs):
+        if steady(("K" + " ".join([*mods, *keys])).encode()):
+            sys.exit(0)
+os.execv("/usr/bin/wtype", ["wtype", *args])

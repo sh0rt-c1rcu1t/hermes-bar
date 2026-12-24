@@ -1,0 +1,10 @@
+name: voice-fast-lane
+label: Voice Fast Lane
+kind: standalone
+version: 0.1.0
+description: >
+  Runs simple spoken desktop commands (open or close an app, folders, workspaces,
+  volume) locally with no model call, and streams speech-to-text from the local
+  whisper.cpp server so app launches can start mid-sentence.
+provides_hooks:
+  - pre_llm_call
